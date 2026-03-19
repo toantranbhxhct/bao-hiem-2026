@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Công cụ Xét duyệt Hưu trí & Thai sản 2026</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .glass-card { background: rgba(255, 255, 255, 0.8); backdrop-filter: blur(10px); }
+        input[type="range"]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #e11d48;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 pb-20">
+
+    <div id="app" class="max-w-5xl mx-auto p-4 md:p-8 space-y-6">
+        <!-- Header & Tabs -->
+        <div class="flex flex-col md:flex-row justify-between items-center gap-4">
+            <div class="flex bg-white p-1.5 rounded-2xl shadow-sm border border-slate-200 w-fit">
+                <button onclick="switchTab('huutri')" id="tab-huutri" class="tab-btn flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold transition-all bg-slate-900 text-white shadow-lg">
+                    <i data-lucide="scale" class="w-4 h-4"></i> Hưu trí
+                </button>
+                <button onclick="switchTab('thaisan')" id="tab-thaisan" class="tab-btn flex items-center gap-2 px-6 py-2.5 rounded-xl font-bold transition-all text-slate-500 hover:bg-slate-50">
+                    <i data-lucide="stethoscope" class="w-4 h-4"></i> Thai sản
+                </button>
+            </div>
+            <div class="flex items-center gap-2 text-[10px] font-black text-slate-400 uppercase tracking-widest bg-white px-4 py-2 rounded-full border border-slate-200 shadow-sm">
+                <div class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></div>
+                Phiên bản web độc lập 2026
+            </div>
+        </div>
+
+        <!-- HƯU TRÍ SECTION -->
+        <div id="section-huutri" class="space-y-6">
+            <div class="bg-slate-900 rounded-[2rem] p-8 text-white shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex items-center gap-6">
+                        <div class="p-4 bg-blue-600 rounded-2xl shadow-xl rotate-3"><i data-lucide="trending-up" class="w-10 h-10 text-white"></i></div>
+                        <div>
+                            <h1 class="text-3xl font-black uppercase tracking-tighter leading-none mb-2">Hưu trí 2026</h1>
+                            <p class="text-slate-400 font-medium tracking-wide italic text-sm">Tra cứu điều kiện nghỉ hưu & Lương hưu</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid lg:grid-cols-3 gap-6">
+                <div class="lg:col-span-1 space-y-6">
+                    <div class="bg-white rounded-[2rem] p-6 border border-slate-200 shadow-sm space-y-6">
+                        <h3 class="font-black text-[10px] uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2"><i data-lucide="user" class="w-4 h-4"></i> Thông tin</h3>
+                        <div class="space-y-4">
+                            <div class="grid grid-cols-2 gap-2">
+                                <button onclick="setGender('Nam')" id="btn-nam" class="gender-btn p-3 rounded-xl font-bold transition-all bg-blue-600 text-white shadow-lg">Nam</button>
+                                <button onclick="setGender('Nu')" id="btn-nu" class="gender-btn p-3 rounded-xl font-bold transition-all bg-slate-100 text-slate-400">Nữ</button>
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-slate-400 uppercase ml-2">Ngày sinh</label>
+                                <input type="date" id="ngaySinh" value="1964-05-15" onchange="calcHuuTri()" class="w-full p-3.5 bg-slate-50 border-2 border-slate-100 rounded-xl font-bold focus:border-blue-500 outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-slate-400 uppercase ml-2">Ngày nghỉ hưu</label>
+                                <input type="date" id="ngayNghiHuu" value="2026-06-01" onchange="calcHuuTri()" class="w-full p-3.5 bg-slate-50 border-2 border-slate-100 rounded-xl font-bold focus:border-blue-500 outline-none">
+                            </div>
+                        </div>
+                    </div>
+                    <div class="bg-white rounded-[2rem] p-6 border border-slate-200 shadow-sm space-y-6">
+                        <h3 class="font-black text-[10px] uppercase tracking-[0.2em] text-slate-400 flex items-center gap-2"><i data-lucide="clock" class="w-4 h-4"></i> Đóng BHXH</h3>
+                        <div class="space-y-4">
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-slate-400 uppercase ml-2">Số tháng đóng</label>
+                                <input type="number" id="thangDong" value="240" oninput="calcHuuTri()" class="w-full p-3.5 bg-slate-50 border-2 border-slate-100 rounded-xl font-bold text-lg outline-none">
+                            </div>
+                            <div class="space-y-1">
+                                <label class="text-[10px] font-black text-slate-400 uppercase ml-2">Lương bình quân</label>
+                                <input type="number" id="luongBQ" value="8000000" oninput="calcHuuTri()" class="w-full p-3.5 bg-slate-50 border-2 border-slate-100 rounded-xl font-bold text-emerald-600 text-lg outline-none">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-2 space-y-6">
+                    <div id="result-card" class="p-8 rounded-[2.5rem] border-4 transition-all shadow-xl bg-emerald-50/50 border-emerald-100">
+                        <div class="flex items-center gap-4 mb-4">
+                            <i id="result-icon" data-lucide="check-circle-2" class="w-10 h-10 text-emerald-500"></i>
+                            <h2 id="result-title" class="text-3xl font-black uppercase tracking-tight text-emerald-900">Đủ điều kiện</h2>
+                        </div>
+                        <p id="result-msg" class="font-bold text-slate-600 ml-14 text-lg">Đang tính toán...</p>
+                        <div class="grid md:grid-cols-2 gap-4 mt-8">
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                                <span class="text-[10px] font-black text-slate-400 uppercase mb-2 block">Tuổi hiện tại / Quy định</span>
+                                <p id="val-tuoi" class="text-3xl font-black text-slate-900">0 / 0</p>
+                            </div>
+                            <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100">
+                                <span class="text-[10px] font-black text-slate-400 uppercase mb-2 block">Thời gian tham gia</span>
+                                <p id="val-dong" class="text-3xl font-black text-slate-900">0 / 180</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div id="salary-card" class="bg-slate-900 rounded-[2.5rem] p-8 text-white shadow-2xl relative">
+                        <div class="flex flex-col md:flex-row justify-between items-end gap-6 border-b border-slate-800 pb-8 mb-8">
+                            <div>
+                                <span class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-3">Lương hưu dự kiến</span>
+                                <span id="val-luong" class="text-6xl font-black text-emerald-400 tracking-tighter">0 ₫</span>
+                            </div>
+                            <div class="text-right">
+                                <span class="text-xs font-bold uppercase tracking-widest text-slate-500 block mb-1">Tỷ lệ hưởng</span>
+                                <span id="val-tyle" class="text-3xl font-black text-blue-400">0%</span>
+                            </div>
+                        </div>
+                        <div class="flex items-center gap-4">
+                            <i data-lucide="info" class="w-6 h-6 text-blue-400"></i>
+                            <p class="text-xs text-slate-400 font-medium">Tính toán dựa trên lộ trình tăng tuổi nghỉ hưu của Nghị định 135/2020/NĐ-CP.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- THAI SẢN SECTION -->
+        <div id="section-thaisan" class="hidden space-y-6">
+            <div class="bg-rose-600 rounded-[2rem] p-8 text-white shadow-2xl relative overflow-hidden">
+                <div class="relative z-10 flex flex-col md:flex-row justify-between items-center gap-8">
+                    <div class="flex items-center gap-6">
+                        <div class="p-4 bg-white/20 rounded-2xl backdrop-blur-md shadow-xl"><i data-lucide="baby" class="w-10 h-10 text-white"></i></div>
+                        <div>
+                            <h1 class="text-3xl font-black uppercase tracking-tighter leading-none mb-2">Thai sản đặc biệt</h1>
+                            <p class="text-rose-100 font-medium tracking-wide italic text-sm">Chế độ sẩy thai, nạo hút, thai bệnh lý</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="bg-white rounded-[2.5rem] p-8 border border-slate-200 shadow-xl space-y-8">
+                    <div class="space-y-10">
+                        <div>
+                            <div class="flex justify-between items-end mb-4">
+                                <label class="text-sm font-bold text-slate-700">Tuần tuổi của thai</label>
+                                <span class="text-3xl font-black text-rose-600 bg-rose-50 px-4 py-1 rounded-2xl border border-rose-100"><span id="val-tuan">8</span> <span class="text-sm">tuần</span></span>
+                            </div>
+                            <input type="range" id="tuanThai" min="1" max="30" value="8" oninput="calcThaiSan()" class="w-full h-2.5 bg-slate-200 rounded-lg appearance-none cursor-pointer">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm font-bold text-slate-700 block">Lương bình quân 06 tháng</label>
+                            <input type="number" id="luongBQ6" value="7000000" oninput="calcThaiSan()" class="w-full p-4 bg-slate-50 border-2 border-slate-100 rounded-2xl outline-none font-black text-2xl text-slate-900 shadow-inner">
+                        </div>
+                    </div>
+                    <div id="policy-list" class="space-y-2">
+                        <!-- Danh sách định mức sẽ hiển thị ở đây -->
+                    </div>
+                </div>
+
+                <div class="flex flex-col gap-6">
+                    <div class="bg-white rounded-[2.5rem] p-12 border border-rose-100 shadow-2xl flex-grow flex flex-col justify-center items-center text-center">
+                        <i data-lucide="calendar" class="w-16 h-16 text-rose-500 mb-6"></i>
+                        <h4 class="text-[10px] font-black text-slate-400 uppercase tracking-[0.2em] mb-3">Ngày nghỉ tối đa</h4>
+                        <p id="val-ngay-nghi" class="text-[10rem] font-black text-slate-900 leading-[0.8] mb-4 tracking-tighter">20</p>
+                        <p class="text-xl font-black text-slate-400 uppercase tracking-widest">Ngày lịch</p>
+                    </div>
+                    <div class="bg-slate-900 rounded-[2.5rem] p-10 text-white shadow-2xl">
+                        <h4 class="text-[10px] font-black text-slate-500 uppercase tracking-[0.2em] mb-6">Số tiền trợ cấp nhận 1 lần</h4>
+                        <p id="val-tien-ts" class="text-5xl font-black text-emerald-400 tracking-tighter mb-8">0 ₫</p>
+                        <div class="pt-6 border-t border-slate-800 text-[10px] text-slate-500 font-bold uppercase tracking-widest">
+                            Mức hưởng 100% lương bình quân
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="bg-white border border-slate-200 p-8 rounded-[2rem] flex flex-col md:flex-row justify-between items-center gap-6 shadow-sm">
+            <div class="flex flex-wrap justify-center gap-3">
+                <div class="px-4 py-1.5 bg-slate-900 text-white rounded-full text-[10px] font-black uppercase tracking-widest">Cập nhật 2026</div>
+                <div class="px-4 py-1.5 bg-blue-50 text-blue-600 rounded-full text-[10px] font-black uppercase tracking-widest border border-blue-100">Bảo hiểm Xã hội VN</div>
+            </div>
+            <p class="text-[10px] font-black text-slate-300 uppercase tracking-[0.3em]">Hệ thống tính toán nghiệp vụ độc lập</p>
+        </div>
+    </div>
+
+    <script>
+        let currentGender = 'Nam';
+        let activeTab = 'huutri';
+
+        // Khởi tạo icons
+        lucide.createIcons();
+
+        function switchTab(tab) {
+            activeTab = tab;
+            document.querySelectorAll('.tab-btn').forEach(btn => {
+                btn.classList.remove('bg-slate-900', 'text-white', 'shadow-lg');
+                btn.classList.add('text-slate-500');
+            });
+            document.getElementById(`tab-${tab}`).classList.add('bg-slate-900', 'text-white', 'shadow-lg');
+            document.getElementById(`tab-${tab}`).classList.remove('text-slate-500');
+
+            document.getElementById('section-huutri').classList.toggle('hidden', tab !== 'huutri');
+            document.getElementById('section-thaisan').classList.toggle('hidden', tab !== 'thaisan');
+            
+            if(tab === 'thaisan') calcThaiSan();
+        }
+
+        function setGender(g) {
+            currentGender = g;
+            document.querySelectorAll('.gender-btn').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'bg-pink-600', 'text-white', 'shadow-lg');
+                btn.classList.add('bg-slate-100', 'text-slate-400');
+            });
+            const activeBtn = document.getElementById(g === 'Nam' ? 'btn-nam' : 'btn-nu');
+            activeBtn.classList.add(g === 'Nam' ? 'bg-blue-600' : 'bg-pink-600', 'text-white', 'shadow-lg');
+            activeBtn.classList.remove('bg-slate-100', 'text-slate-400');
+            calcHuuTri();
+        }
+
+        function formatMoney(amount) {
+            return new Intl.NumberFormat('vi-VN', { style: 'currency', currency: 'VND' }).format(amount);
+        }
+
+        function calcHuuTri() {
+            const ngaySinh = new Date(document.getElementById('ngaySinh').value);
+            const ngayNghi = new Date(document.getElementById('ngayNghiHuu').value);
+            const thangDong = parseInt(document.getElementById('thangDong').value) || 0;
+            const luongBQ = parseInt(document.getElementById('luongBQ').value) || 0;
+
+            const tuoiNghi = (ngayNghi - ngaySinh) / (1000 * 60 * 60 * 24 * 365.25);
+            
+            // Lộ trình tăng tuổi nghỉ hưu theo Nghị định 135/2020/NĐ-CP
+            let tuoiQuyDinh = 0;
+            const namBatDau = 2021;
+            const namNghi = ngayNghi.getFullYear();
+            
+            if (currentGender === 'Nam') {
+                tuoiQuyDinh = 60 + ((namNghi - namBatDau) * 3 + 3) / 12;
+                if (tuoiQuyDinh > 62) tuoiQuyDinh = 62;
+            } else {
+                tuoiQuyDinh = 55 + ((namNghi - namBatDau) * 4 + 4) / 12;
+                if (tuoiQuyDinh > 60) tuoiQuyDinh = 60;
+            }
+
+            const isTuoiEligible = tuoiNghi >= tuoiQuyDinh;
+            const isThangEligible = thangDong >= 240; // 20 năm theo quy định phổ biến
+
+            // Cập nhật giao diện kết quả
+            const card = document.getElementById('result-card');
+            const title = document.getElementById('result-title');
+            const msg = document.getElementById('result-msg');
+            const icon = document.getElementById('result-icon');
+
+            if (isTuoiEligible && isThangEligible) {
+                card.className = "p-8 rounded-[2.5rem] border-4 transition-all shadow-xl bg-emerald-50/50 border-emerald-100";
+                title.innerText = "Đủ điều kiện";
+                title.className = "text-3xl font-black uppercase tracking-tight text-emerald-900";
+                msg.innerText = "Người lao động đủ điều kiện hưởng lương hưu hàng tháng.";
+                icon.setAttribute('data-lucide', 'check-circle-2');
+                icon.className = "w-10 h-10 text-emerald-500";
+            } else {
+                card.className = "p-8 rounded-[2.5rem] border-4 transition-all shadow-xl bg-rose-50/50 border-rose-100";
+                title.innerText = "Chưa đủ điều kiện";
+                title.className = "text-3xl font-black uppercase tracking-tight text-rose-900";
+                msg.innerText = "Cần thêm thời gian đóng BHXH hoặc chờ đủ tuổi nghỉ hưu.";
+                icon.setAttribute('data-lucide', 'alert-triangle');
+                icon.className = "w-10 h-10 text-rose-500";
+            }
+
+            document.getElementById('val-tuoi').innerText = `${tuoiNghi.toFixed(1)} / ${tuoiQuyDinh.toFixed(1)}`;
+            document.getElementById('val-dong').innerText = `${thangDong} / 240`;
+
+            // Tính tỷ lệ % hưởng lương hưu
+            let tyle = 0;
+            const soNam = thangDong / 12;
+            if (currentGender === 'Nu') {
+                if (soNam >= 15) {
+                    tyle = 45 + (soNam - 15) * 2;
+                }
+            } else {
+                if (soNam >= 20) {
+                    tyle = 45 + (soNam - 20) * 2;
+                }
+            }
+            if (tyle > 75) tyle = 75;
+            if (tyle < 0) tyle = 0;
+
+            document.getElementById('val-tyle').innerText = `${tyle.toFixed(1)}%`;
+            document.getElementById('val-luong').innerText = formatMoney((luongBQ * tyle) / 100);
+            
+            lucide.createIcons();
+        }
+
+        function calcThaiSan() {
+            const tuan = parseInt(document.getElementById('tuanThai').value);
+            const luong = parseInt(document.getElementById('luongBQ6').value) || 0;
+            
+            document.getElementById('val-tuan').innerText = tuan;
+            
+            let ngayNghi = 0;
+            if (tuan < 5) ngayNghi = 10;
+            else if (tuan < 13) ngayNghi = 20;
+            else if (tuan < 25) ngayNghi = 40;
+            else ngayNghi = 50;
+
+            document.getElementById('val-ngay-nghi').innerText = ngayNghi;
+            document.getElementById('val-tien-ts').innerText = formatMoney((luong / 30) * ngayNghi);
+
+            // Danh sách chính sách
+            const policies = [
+                { label: 'Dưới 05 tuần', days: 10, active: tuan < 5 },
+                { label: 'Từ 05 đến < 13 tuần', days: 20, active: tuan >= 5 && tuan < 13 },
+                { label: 'Từ 13 đến < 25 tuần', days: 40, active: tuan >= 13 && tuan < 25 },
+                { label: 'Từ 25 tuần trở lên', days: 50, active: tuan >= 25 }
+            ];
+
+            const container = document.getElementById('policy-list');
+            container.innerHTML = policies.map(p => `
+                <div class="p-3.5 rounded-xl font-black text-xs flex justify-between items-center transition-all ${p.active ? 'bg-rose-600 text-white shadow-lg scale-[1.02]' : 'bg-slate-50 text-slate-300 border border-slate-100 opacity-60'}">
+                    <span>${p.label}</span> <span>${p.days} ngày</span>
+                </div>
+            `).join('');
+        }
+
+        window.onload = () => {
+            calcHuuTri();
+        };
+    </script>
+</body>
+</html>
